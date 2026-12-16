@@ -2,3 +2,6 @@ public/
 resources/
 .hugo_build.lock
 .DS_Store
+chat-server/chat-server
+chat-server/chat-server.exe
+chat-server/data/

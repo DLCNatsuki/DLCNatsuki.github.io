@@ -31,6 +31,7 @@
 | 部署 | GitHub Actions + `actions/deploy-pages` |
 | 域名 | `dlcnatsuki.top`（自定义 A 记录） |
 | 自定义 | 抽屉式导航、标题头像、自定义 CSS |
+| 留言板 | Go 后端 `chat-server/` + 前端 SSE/轮询（无需登录，署名发言，可互相回复） |
 
 ## 本地预览
 
@@ -45,14 +46,27 @@ hugo server -D
 ## 目录
 
 ```
-content/      文章（posts/、games.md 等）
-layouts/      覆盖主题的模板
+content/      文章（posts/、games.md、chat/ 留言板等）
+layouts/      覆盖主题的模板（含 chatroom 短代码）
 assets/       CSS、图片源文件
-static/       原样发布的文件（图片、游戏）
+static/       原样发布的文件（图片、游戏、chat/chat.js）
 themes/       PaperMod
 tutorials/    ★ 教程（不影响站点构建）
+chat-server/  ★ 留言板后端（Go，需单独部署）
 .github/      自动部署工作流
 ```
+
+## 留言板 / 聊天室
+
+页面：<https://dlcnatsuki.top/chat/>
+
+- 任何人无需登录，填一个署名即可留言；
+- 每条留言可点「回复」进行楼中楼回复；
+- 通过 SSE 实时刷新，断线时前端自动轮询兜底；
+- 后端是自写的 Go 服务，源码与部署说明见 [`chat-server/`](chat-server/README.md)。
+
+由于 GitHub Pages 只能托管静态文件，Go 后端需要单独部署（VPS / 家里电脑 / 云平台），
+然后在 `hugo.toml` 的 `[params] chatAPI` 填入后端地址（默认写的是 `https://chat.dlcnatsuki.top`）。
 
 ## 更新与发布
 

@@ -20,6 +20,10 @@ enableRobotsTXT = true
   ShowCodeCopyButtons = true
   ShowWordCount = true
   UseHugoToc = true
+  # 聊天室 / 留言板后端地址：
+  #   留空 = 同域调用 /api/messages（适合反代到 https://dlcnatsuki.top/api 的情况）
+  #   独立后端写完整地址（部署 chat-server 时的默认子域名）
+  chatAPI = 'https://chat.dlcnatsuki.top'
 
 [params.label]
   icon = 'avatar.jpg'
@@ -72,6 +76,11 @@ enableRobotsTXT = true
     name = '小游戏'
     url = '/games/'
     weight = 50
+  [[menu.main]]
+    identifier = 'chat'
+    name = '留言板'
+    url = '/chat/'
+    weight = 60
     
 [outputs]
   home = ['HTML', 'RSS', 'JSON']
