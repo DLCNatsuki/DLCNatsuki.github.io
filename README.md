@@ -31,7 +31,7 @@
 | 部署 | GitHub Actions + `actions/deploy-pages` |
 | 域名 | `dlcnatsuki.top`（自定义 A 记录） |
 | 自定义 | 抽屉式导航、标题头像、自定义 CSS |
-| 留言板 | Twikoo 2.0（腾讯云 CloudBase 云函数）+ 自托管前端（无需登录，署名发言，可互相回复） |
+| 留言板 | Twikoo 2.0（腾讯云 EdgeOne Makers 免费版）+ 自托管前端（无需登录，署名发言，可互相回复） |
 
 ## 本地预览
 
@@ -60,7 +60,7 @@ chat-server/  早期自建 Go 留言板后端（备用方案，当前未接入�
 
 页面：<https://dlcnatsuki.top/chat/>
 
-使用 [Twikoo](https://twikoo.js.org/) 2.0.20：前端自托管在 `static/twikoo/`，后端是腾讯云 CloudBase 云函数。
+使用 [Twikoo](https://twikoo.js.org/) 2.0.20：前端自托管在 `static/twikoo/`，后端是腾讯云 EdgeOne Makers 免费版（云函数 + 平台自带的 Blob KV 存储）。
 
 - 访客无需注册登录，填一个署名就能留言；
 - 每条留言都能点「回复」形成楼中楼；
@@ -69,13 +69,15 @@ chat-server/  早期自建 Go 留言板后端（备用方案，当前未接入�
 
 ```toml
 [params]
-twikooEnvId = 'legislative-mandrill-d4ad4539e22'
-twikooRegion = 'ap-shanghai'
+twikooEnvId = 'https://chat.dlcnatsuki.top'
+twikooRegion = ''
 twikooLang = 'zh-CN'
 ```
 
-> 注意：Twikoo 2.0 在 CloudBase 上需要**个人版及以上**套餐（免费体验版不能添加跨域域名）。
-> 部署步骤见 Twikoo 云函数部署文档；`chat-server/` 是之前自建的 Go 版本，目前未接入。
+> EdgeOne Makers 的部署包是官方 `twikoo-edgeone-makers.zip`。必须绑定自定义域名（这里用 `chat.dlcnatsuki.top`），
+> 没有 ICP 备案时加速区域要选“全球可用区（不含中国大陆）”。部署步骤见 Twikoo 文档的 EdgeOne Makers 章节。
+> Twikoo 2.0 在 CloudBase 上需要个人版及以上（免费体验版不能加跨域域名），所以没有用 CloudBase。
+> `chat-server/` 是之前自建的 Go 版本，目前未接入。
 
 ## 更新与发布
 

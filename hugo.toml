@@ -20,10 +20,10 @@ enableRobotsTXT = true
   ShowCodeCopyButtons = true
   ShowWordCount = true
   UseHugoToc = true
-  # Twikoo 留言板（腾讯云 CloudBase）。envId 是环境 ID，不带 https:// 前缀
-  twikooEnvId = 'legislative-mandrill-d4ad4539e22'
-  # 环境地域；上海环境可省略，其它地域改成对应值（如 ap-guangzhou）
-  twikooRegion = 'ap-shanghai'
+  # Twikoo 留言板（EdgeOne Makers 免费版）。envId 是云函数地址，含 https:// 且不带路径
+  twikooEnvId = 'https://chat.dlcnatsuki.top'
+  # EdgeOne Makers 这种独立地址部署不需要 region；只有腾讯云 CloudBase 才需要填地域
+  twikooRegion = ''
   twikooLang = 'zh-CN'
 
 [params.label]
