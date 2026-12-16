@@ -20,10 +20,11 @@ enableRobotsTXT = true
   ShowCodeCopyButtons = true
   ShowWordCount = true
   UseHugoToc = true
-  # 聊天室 / 留言板后端地址：
-  #   留空 = 同域调用 /api/messages（适合反代到 https://dlcnatsuki.top/api 的情况）
-  #   独立后端写完整地址（部署 chat-server 时的默认子域名）
-  chatAPI = 'https://chat.dlcnatsuki.top'
+  # Twikoo 留言板（腾讯云 CloudBase）。envId 是环境 ID，不带 https:// 前缀
+  twikooEnvId = 'legislative-mandrill-d4ad4539e22'
+  # 环境地域；上海环境可省略，其它地域改成对应值（如 ap-guangzhou）
+  twikooRegion = 'ap-shanghai'
+  twikooLang = 'zh-CN'
 
 [params.label]
   icon = 'avatar.jpg'

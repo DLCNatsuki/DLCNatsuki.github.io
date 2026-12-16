@@ -31,7 +31,7 @@
 | 部署 | GitHub Actions + `actions/deploy-pages` |
 | 域名 | `dlcnatsuki.top`（自定义 A 记录） |
 | 自定义 | 抽屉式导航、标题头像、自定义 CSS |
-| 留言板 | Go 后端 `chat-server/` + 前端 SSE/轮询（无需登录，署名发言，可互相回复） |
+| 留言板 | Twikoo 2.0（腾讯云 CloudBase 云函数）+ 自托管前端（无需登录，署名发言，可互相回复） |
 
 ## 本地预览
 
@@ -49,10 +49,10 @@ hugo server -D
 content/      文章（posts/、games.md、chat/ 留言板等）
 layouts/      覆盖主题的模板（含 chatroom 短代码）
 assets/       CSS、图片源文件
-static/       原样发布的文件（图片、游戏、chat/chat.js）
+static/       原样发布的文件（图片、游戏、twikoo/ 客户端）
 themes/       PaperMod
 tutorials/    ★ 教程（不影响站点构建）
-chat-server/  ★ 留言板后端（Go，需单独部署）
+chat-server/  早期自建 Go 留言板后端（备用方案，当前未接入）
 .github/      自动部署工作流
 ```
 
@@ -60,13 +60,22 @@ chat-server/  ★ 留言板后端（Go，需单独部署）
 
 页面：<https://dlcnatsuki.top/chat/>
 
-- 任何人无需登录，填一个署名即可留言；
-- 每条留言可点「回复」进行楼中楼回复；
-- 通过 SSE 实时刷新，断线时前端自动轮询兜底；
-- 后端是自写的 Go 服务，源码与部署说明见 [`chat-server/`](chat-server/README.md)。
+使用 [Twikoo](https://twikoo.js.org/) 2.0.20：前端自托管在 `static/twikoo/`，后端是腾讯云 CloudBase 云函数。
 
-由于 GitHub Pages 只能托管静态文件，Go 后端需要单独部署（VPS / 家里电脑 / 云平台），
-然后在 `hugo.toml` 的 `[params] chatAPI` 填入后端地址（默认写的是 `https://chat.dlcnatsuki.top`）。
+- 访客无需注册登录，填一个署名就能留言；
+- 每条留言都能点「回复」形成楼中楼；
+- 管理员可在评论区的小齿轮里登录后台，删除/隐藏评论、设置必填项；
+- 配置在 `hugo.toml`：
+
+```toml
+[params]
+twikooEnvId = 'legislative-mandrill-d4ad4539e22'
+twikooRegion = 'ap-shanghai'
+twikooLang = 'zh-CN'
+```
+
+> 注意：Twikoo 2.0 在 CloudBase 上需要**个人版及以上**套餐（免费体验版不能添加跨域域名）。
+> 部署步骤见 Twikoo 云函数部署文档；`chat-server/` 是之前自建的 Go 版本，目前未接入。
 
 ## 更新与发布
 

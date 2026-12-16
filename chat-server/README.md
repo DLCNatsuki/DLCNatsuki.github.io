@@ -1,4 +1,8 @@
-# chat-server — 博客留言板 / 聊天室后端
+# chat-server — 博客留言板 / 聊天室后端（备用自建方案）
+
+> **当前状态：未接入博客。** 博客留言板已经改用 Twikoo（后端托管在腾讯云 CloudBase），
+> 这个 Go 服务是早期自建方案，保留作参考或以后想自己托管时使用。
+> 旧前端文件（`chat.js`、`chat.css`、原 `chatroom` shortcode）可以在 git 提交 `2b50e4d` 中找到；需要重新接入的话把注释里的前端逻辑改回来即可。
 
 博客本身是 **Hugo 静态站点**，托管在 **GitHub Pages**，不能运行后端程序。
 这个 Go 服务需要单独部署到一台能运行 Go 的机器（VPS、家里电脑、云平台等），博客页面通过 `hugo.toml` 里的 `chatAPI` 指向它。
@@ -73,24 +77,20 @@ curl -X DELETE http://localhost:8080/api/messages/<留言id> \
 
 ## 和 Hugo 博客对接
 
-前端已经放进博客仓库：
+早期方案的前端文件已不在当前博客工作区（可在 git 历史 `2b50e4d` 找回）：
 
-- `content/chat/index.md`（页面 `/chat/`）
-- `layouts/shortcodes/chatroom.html`（页面里的聊天室组件）
-- `static/chat/chat.js`（前端逻辑）
-- `assets/css/extended/chat.css`（样式，自动跟随 PaperMod 亮/暗主题）
+- `content/chat/index.md`（页面 `/chat/`，现在是 Twikoo 版）
+- `layouts/shortcodes/chatroom.html`（现在是 Twikoo 版）
+- `static/chat/chat.js`（旧前端逻辑）
+- `assets/css/extended/chat.css`（旧样式）
 - `hugo.toml`：`[menu.main]` 里加了「留言板」入口
 
-只要在 `hugo.toml` 里把后端地址填上即可：
-
+如果以后想切回自建 Go 版：在 `hugo.toml` 里加回
 ```toml
 [params]
 chatAPI = 'https://chat.dlcnatsuki.top'
 ```
-
-> 如果以后把博客整体搬到自己的服务器，用 Caddy/Nginx 把 `/api/` 反代到本服务，则 `chatAPI` 留空（同域调用）也可以。
-
-本地联调：先把后端跑起来（默认 `:8080`），再把 `hugo.toml` 的 `chatAPI` 临时改成 `'http://127.0.0.1:8080'`，然后 `hugo server -D` 打开 <http://localhost:1313/chat/> 测试。测完记得改回来。
+并把 old shortcode / chat.js / chat.css 从 `2b50e4d` 恢复。
 
 ⚠️ **GitHub Pages 是纯静态托管，无法在 `dlcnatsuki.top` 上直接运行这个 Go 进程**。所以最省事的做法是：
 给后端一个子域名（如 `chat.dlcnatsuki.top`），或者用纯静态之外的托管方式。

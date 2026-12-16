@@ -1,23 +1,23 @@
-{{- $api := .Site.Params.chatAPI | default "" -}}
-<div class="chatroom" id="chatroom" data-api="{{ $api }}">
-  <div class="chat-top">
-    <div class="chat-heading">留言板</div>
-    <div class="chat-status" id="chat-status">正在连接…</div>
-  </div>
-  <div class="chat-list" id="chat-list" aria-live="polite">
-    <div class="chat-empty">正在加载留言…</div>
-  </div>
-  <div class="chat-reply" id="chat-reply" hidden>
-    <span>回复 <b id="chat-reply-name"></b></span>
-    <button type="button" class="chat-reply-cancel" id="chat-reply-cancel">取消</button>
-  </div>
-  <form class="chat-form" id="chat-form" autocomplete="off">
-    <div class="chat-row">
-      <input id="chat-name" class="chat-name-input" type="text" maxlength="24" placeholder="署名（必填）" aria-label="署名" required>
-      <button type="submit" id="chat-send" class="chat-send">发送留言</button>
-    </div>
-    <textarea id="chat-content" class="chat-content-input" maxlength="500" rows="3" placeholder="说点什么…（最多 500 字）" aria-label="留言内容" required></textarea>
-    <div class="chat-hint">不需要登录；填个署名就能发言，点留言下的「回复」可以回复对方。</div>
-  </form>
-</div>
-<script src="{{ "chat/chat.js" | relURL }}" defer></script>
+{{- $envId := .Site.Params.twikooEnvId -}}
+{{- $region := .Site.Params.twikooRegion -}}
+{{- $lang := .Site.Params.twikooLang | default "zh-CN" -}}
+<div id="twikoo" class="twikoo-container"></div>
+<noscript>留言板需要启用 JavaScript 才能使用。</noscript>
+<script src="{{ "twikoo/twikoo.all.min.js" | relURL }}"></script>
+<script>
+  (function () {
+    if (typeof twikoo === "undefined") {
+      console.error("Twikoo 脚本加载失败");
+      return;
+    }
+    var opts = {
+      envId: {{ $envId }},
+      el: "#twikoo",
+      lang: {{ $lang }}
+    };
+    {{- with $region }}
+    opts.region = {{ . }};
+    {{- end }}
+    twikoo.init(opts);
+  })();
+</script>
