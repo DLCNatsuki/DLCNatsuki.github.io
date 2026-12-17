@@ -1,0 +1,4 @@
+/* 修复 PaperMod 的 `.md-content img` 规则给 Twikoo 头像加 1rem 上下外边距，导致头像被裁剪 */
+.md-content .twikoo .tk-avatar img {
+  margin: 0;
+}
